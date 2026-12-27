@@ -45,12 +45,13 @@ RUN apt-get install -y gitlab-runner \
 
 # install openssl 1.1.1 (libssl.so.1.1) for backward compatibility with tools /
 # prebuilt binaries that still link OpenSSL 1.1 (not shipped on ubuntu:noble).
-# OpenSSL 1.1.1 upstream ended at 1.1.1w; Debian 11 (bullseye) LTS keeps
-# backporting security fixes as deb11uN — pin the newest available from the
-# debian-security pool. Check for a newer patch level at:
-#   http://security.debian.org/debian-security/pool/updates/main/o/openssl/
+# OpenSSL 1.1.1 upstream ended at 1.1.1w; Debian 11 (bullseye) reached EOL
+# (Aug 2026) and moved off security.debian.org to archive.debian.org. The last
+# bullseye-LTS backport is deb11u8 (final). Fetch from the archive mirror; the
+# live security pool 404s now. Archive pool:
+#   http://archive.debian.org/debian-security/pool/updates/main/o/openssl/
 ENV LIBSSL_PACKAGE=libssl1.1_1.1.1w-0+deb11u8_amd64.deb
-RUN curl -fsSL -o "/tmp/$LIBSSL_PACKAGE" "http://security.debian.org/debian-security/pool/updates/main/o/openssl/$LIBSSL_PACKAGE" \
+RUN curl -fsSL -o "/tmp/$LIBSSL_PACKAGE" "http://archive.debian.org/debian-security/pool/updates/main/o/openssl/$LIBSSL_PACKAGE" \
   && apt-get install -y "/tmp/$LIBSSL_PACKAGE" \
   && rm -f "/tmp/$LIBSSL_PACKAGE" \
   && rm -rf /var/lib/apt/lists/*
