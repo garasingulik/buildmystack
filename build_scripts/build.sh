@@ -15,21 +15,21 @@ export PROFILE_CONFIG="$HOME/.profile"
 # Android Gradle Plugin / Flutter toolchain officially supports (currently 21);
 # Temurin 25 exists but is not yet safe as the shared default for Android builds.
 # Verify a JDK id against: asdf list all java 'temurin-'
-NODEJS_VERSION=24.20.0
-PYTHON_VERSION=3.14.7
-GOLANG_VERSION=1.27.1
+NODEJS_VERSION=24.24.0
+PYTHON_VERSION=3.14.11
+GOLANG_VERSION=1.27.5
 JAVA_VERSION=temurin-21.0.12+101.0.LTS
-FLUTTER_VERSION=3.47.2-stable
-TERRAFORM_VERSION=1.16.1
-KUBECTL_VERSION=1.37.0
-HELM_VERSION=4.2.4
+FLUTTER_VERSION=3.50.0-stable
+TERRAFORM_VERSION=1.16.7
+KUBECTL_VERSION=1.37.4
+HELM_VERSION=4.3.3
 SOPS_VERSION=3.13.3
 
 # android cli version
 ANDROID_CLI=https://dl.google.com/android/repository/commandlinetools-linux-15859902_latest.zip
 
 # sonar scanner
-SONAR_SCANNER_VERSION=8.1.0.6389-linux-x64
+SONAR_SCANNER_VERSION=8.5.0.16571-linux-x64
 SONAR_SCANNER_CLI=https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-$SONAR_SCANNER_VERSION.zip
 
 # helper: install an asdf plugin and set it as the global version

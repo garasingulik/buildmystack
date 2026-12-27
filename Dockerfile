@@ -14,7 +14,7 @@ LABEL org.opencontainers.image.title="build-my-stack" \
 
 # disable prompt
 ENV DEBIAN_FRONTEND=noninteractive
-ENV GITHUB_RUNNER_VERSION=2.337.0
+ENV GITHUB_RUNNER_VERSION=2.339.1
 
 # fail RUN pipelines on the first non-zero stage, not just the last
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
